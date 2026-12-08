@@ -1,0 +1,32 @@
+# Unitree_ZeroShot_Dance -- the only config file.  Paths are relative to the project root.
+dance: shuo_ai_ni
+source: data/source/shuo_ai_ni_sources.npz   # made once by scripts/extract_sources.py (read-only import)
+derived_dir: data/derived
+
+transitions:
+  hold_s: 1.0           # static hold at both ends (stream keeps running while still, as the document requires)
+  robot_lead_s: 2.0     # standing pose -> first dance frame
+  robot_tail_s: 3.0     # last dance frame -> standing pose
+  ease_s: 1.0           # first/last second of the dance replayed on its own path with a speed ramp (no velocity step)
+  smpl_rest: stand      # stand | hold | zero.  SMPL standing pose / start-end behaviour is UNCONFIRMED (README)
+  smpl_lead_s: 2.0
+  smpl_tail_s: 3.0
+
+repair:
+  enabled: true         # local glitch repair (retarget branch switches); real fast motion untouched
+  max_speed: 12.0       # rad/s allowed inside a repaired window
+
+robot:
+  rebase: true          # start xy -> 0 and start heading -> 0 (= document default frame).  UNCONFIRMED whether needed
+smpl:
+  zero_initial_yaw: false   # UNCONFIRMED: does the robot read pelvis yaw as absolute or relative heading?
+
+validate:
+  max_joint_speed: 20.0     # rad/s, WARN only
+  max_root_speed: 3.0       # m/s,   WARN only
+
+network:                # nothing here is contacted unless you run play/run/http with live flags yourself
+  interface: eth0
+  dds_domain: 0
+  base_url: http://192.168.123.161:8080
+  name_prefix: zsd

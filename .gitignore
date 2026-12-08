@@ -1,0 +1,10 @@
+artifacts
+build
+dist
+data
+docs
+tests
+zsd/*.pyc
+zsd/__pycache__/
+
+
